@@ -1,6 +1,6 @@
-# TheSee — Mini Search Engine
+# TheSee — Search Engine
 
-**TheSee** merupakan program Mini Search Engine berbasis Command Line Interface (CLI) yang dikembangkan menggunakan Python. Program ini dirancang untuk mencari berita bertema Indonesian disaster newa berdasarkan relevansi kata kunci yang dimasukkan pengguna.
+**TheSee** merupakan program Mini Search Engine berbasis Command Line Interface (CLI) yang dikembangkan menggunakan Python. Program ini dirancang untuk mencari berita bertema Indonesian disaster new berdasarkan relevansi kata kunci yang dimasukkan pengguna.
 
 TheSee menerapkan pengolahan teks dan perhitungan matematis secara manual sebagai bagian dari implementasi algoritma pencarian informasi.
 
@@ -11,7 +11,7 @@ TheSee menerapkan pengolahan teks dan perhitungan matematis secara manual sebaga
 - **Document Frequency (DF)** — Menghitung jumlah dokumen yang mengandung suatu kata.
 - **Inverse Document Frequency (IDF)** — Menghitung tingkat kepentingan kata dalam keseluruhan koleksi dokumen.
 - **TF-IDF** — Memberikan bobot pada kata berdasarkan frekuensi dan tingkat kepentingannya.
-- **Cosine Similarity** — Mengukur tingkat kemiripan antara query pengguna dan dokumen.
+- **Cosine Similarity dan BM25** — Mengukur tingkat kemiripan antara query pengguna dan dokumen.
 - **Search Result Ranking** — Mengurutkan hasil pencarian berdasarkan skor relevansi.
 
 ## Teknologi yang Digunakan
@@ -36,13 +36,13 @@ Sebelum menjalankan TheSee, pastikan perangkat telah memenuhi persyaratan beriku
 ### 1. Clone repository
 
 ```bash
-git clone https://github.com/azryaa-04/TugasAkhirAlpro.git
+git clone https://github.com/azryaa-04/Search-Engine.git
 ```
 
 ### 2. Masuk ke direktori proyek
 
 ```bash
-cd TugasAkhirAlpro
+cd Search-Engine
 ```
 
 ### 3. Pastikan Python telah terinstal
@@ -91,15 +91,16 @@ TugasAkhirAlpro/
 └── README.md
 ```
 
-> Struktur di atas merupakan gambaran sederhana. Sesuaikan dengan struktur direktori terbaru proyek.
+
 
 ## Alur Pencarian
 
 1. Pengguna memasukkan kata kunci pencarian.
 2. Query pengguna diproses melalui tahap text preprocessing.
 3. Program menghitung bobot kata menggunakan TF dan IDF.
-4. Program menghitung tingkat kemiripan query terhadap dokumen.
-5. Hasil pencarian disajikan berdasarkan skor relevansi.
+4. Cosine Similarity dan BM25 Mengukur tingkat kemiripan antara query pengguna dan dokumen.
+5. Program menghitung tingkat kemiripan query terhadap dokumen.
+6. Hasil pencarian disajikan berdasarkan skor relevansi.
 
 ## Tujuan Proyek
 

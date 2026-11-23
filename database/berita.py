@@ -439,5 +439,12 @@ berita = [
         "isi": "Media nasional Kompas.com merilis laporan rekapitulasi data yang mengonfirmasi angka total 2.295 kejadian bencana di Indonesia hingga awal November 2026. Laporan ini juga menggarisbawahi kemunculan enam klaster karhutla baru di enam kabupaten berbeda.\n\nSinergi pemberitaan media massa membantu meningkatkan kesadaran publik akan pentingnya mitigasi bencana secara nasional. Pemerintah daerah didorong terus memperkuat posko siaga bencana.",
         "tanggal": "2026-11-04",
         "url": "https://go.kompas.com/read/2026/11/04/193103974/bnpb-records-2295-disaster-incidents-in-indonesia-as-of-november-2-2026-an"
+    },
+    {
+        "id": 64,
+        "judul": "Jokowi tunjukkan ijazah UGM di Pengadilan Negeri Jakarta Timur",
+        "isi": "Presiden ke-7 Republik Indonesia, Joko Widodo, menunjukkan ijazahnya kepada para pengunjung yang menghadiri sidang kasus dugaan pencemaran nama baik terkait tudingan ijazah palsu dengan terdakwa Roy Suryo di Pengadilan Negeri Jakarta Timur",
+        "tanggal": "2026-11-5",
+        "url": "https://www.bbc.com/indonesia/articles/cm9dzwn4djyjo"
     }
 ]

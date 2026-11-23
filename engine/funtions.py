@@ -60,22 +60,22 @@ def proses_input_user():
 def proses_data_berita():
     lst = []
     for i in berita:
-        data = {
+        token = {
             'id': i['id'],
             'token': preprocessing(i['isi'])
         }
-        lst += [data]
+        lst += [token]
     
     return lst
 
 # pengurutan berita
 def bubble_sort(lst):
     data = lst
-    l = length(data)
+    p = length(data)
 
-    for i in range(l-1):
+    for i in range(p-1):
         ok = True
-        for j in range(l-1-i):
+        for j in range(p-1-i):
             if data[j]['score'] < data[j + 1]['score']:
                 data[j], data[j + 1] = data[j + 1], data[j]
                 ok = False
@@ -84,15 +84,17 @@ def bubble_sort(lst):
     return data
 
 # menampilkan hasil ke layar
-def result_bm25(lst):
+def display_result(lst):
     no_hasil = 0
+    
     for i in range(3):
-        index = lst[i]['id']
+        id = lst[i]['id']
         if lst[i]['score'] > 0:
-            print(f"id: {berita[index - 1]['id']}")
-            print(f"Judul: {berita[index - 1]['judul']}")
-            print(f"Tanggal: {berita[index - 1]['tanggal']}")
-            print(f"Link: {berita[index - 1]['url']}")
+            print(f"id: {berita[id - 1]['id']}")
+            print(f"Judul: {berita[id - 1]['judul']}")
+            print(f"isi: {berita[id - 1]['isi']}")
+            print(f"Tanggal: {berita[id - 1]['tanggal']}")
+            print(f"Link: {berita[id - 1]['url']}")
             print(f"Score: {lst[i]['score']}")
             print()
             print()

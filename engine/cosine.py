@@ -1,35 +1,34 @@
-from engine.funtions import length, ln, proses_data_berita, proses_input_user
+from engine.funtions import length, ln, proses_data_berita
 from database.berita import berita
 
 
-# 1. Fungsi akar manual (pengganti math.sqrt)
-def akar_sendiri(angka):
+# Fungsi akar pangkat 2
+def akar_pangkat2(angka):
     if angka < 0:
         return 0
     return angka ** 0.5
 
-# 2. Menghitung TF untuk Cosine secara manual
-def tf_cosine(query):
+def tf_cosine(data):
     result = {}
 
-    for i in query:
-        if i in result: # Menambahkan 1 jika key sudah ada didalam dictionary
-            result[i] += 1
+    for item in data:
+        if item in result: # Menambahkan 1 jika key sudah ada didalam dictionary
+            result[item] += 1
         else:
-            result[i] = 1 # Menambahkan key dan memberikan nilai awal 1
+            result[item] = 1 # Menambahkan key dan memberikan nilai awal 1
 
     return result
 
-# 3. Menghitung DF (Document Frequency) untuk Cosine
+# Menghitung DF (Document Frequency) untuk Cosine
 def df_cosine():
     result = {}
-    data = proses_data_berita()
+    data = proses_data_berita() # Mengambil seluruh token berita
 
     for item in data:
         kata_ditemukan = []
 
         for token in item['token']:
-            if token not in kata_ditemukan:
+            if token not in kata_ditemukan: # menambahkan token jika belum ada
                 kata_ditemukan += [token]
 
         for kata in kata_ditemukan:
@@ -40,7 +39,7 @@ def df_cosine():
 
     return result
 
-# 4. Menghitung IDF Cosine
+# Menghitung IDF Cosine
 def idf_cosine(df):
     result = {}
     n = length(berita)
@@ -51,14 +50,14 @@ def idf_cosine(df):
             result[i] = ln(n / df[i])
     return result
 
-# 5. Menghitung Magnitude dari sebuah vektor
+# Menghitung Magnitude dari sebuah vektor
 def magnitude(vektor):
     jumlah = 0
     for i in vektor:
         jumlah += vektor[i] ** 2
-    return akar_sendiri(jumlah)
+    return akar_pangkat2(jumlah)
 
-# 6. Menghitung Skor Cosine per Dokumen
+# Menghitung Skor Cosine per Dokumen
 def score_cosine(query, dokumen, idf):
     result = {}
 
