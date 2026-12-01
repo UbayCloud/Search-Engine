@@ -31,12 +31,12 @@ def terlarang(kalimat):
 
     for karakter in kalimat:
         simbol_ketemu = False
-        for simbol in data :
+        for simbol in data : #jika karakter ditemukan dalam daftar simbol terlarang
             if karakter == simbol:
                 simbol_ketemu = True
-                break
-        if simbol_ketemu == False:
-            hasil = hasil + karakter
+                break 
+        if simbol_ketemu == False: #jika karakter tidak ditemukan dalam daftar simbol terlarang
+            hasil = hasil + karakter #karakter ditambahkan ke hasil
 
     return hasil
 
@@ -62,16 +62,17 @@ def stopwords(kalimat):
     for token in kalimat:
         stopword_ditemukan = False
 
-        for kata in lst_kata_stopword:
+        for kata in lst_kata_stopword: #jika token ditemukan dalam daftar kata stopword
             if token == kata:
                 stopword_ditemukan = True
                 break
 
-        if stopword_ditemukan == False:
-            hasil_kata = hasil_kata + [token]
+        if stopword_ditemukan == False: #jika token tidak ditemukan dalam daftar kata stopword
+            hasil_kata = hasil_kata + [token] #maka token ditambahkan ke hasil_kata
 
     return hasil_kata
 
+# pecah kata menjadi kata (berdasarkan spasi)
 def tokenisasi(kalimat):
     token = []
     sementara = ""
@@ -79,11 +80,11 @@ def tokenisasi(kalimat):
     kalimat_awal = kalimat + " "
     
     for karakter in kalimat_awal:
-        if karakter != " ":
-            sementara = sementara + karakter
-        else:
-            if sementara != "":
-                token =  token +[sementara]
-                sementara = "" 
+        if karakter != " ": #jika karakter bukan spasi
+            sementara = sementara + karakter #maka karakter ditambahkan ke variabel sementara
+        else: #jika karakter adalah spasi
+            if sementara != "": #jika variabel sementara tidak kosong
+                token =  token +[sementara] #maka variabel sementara ditambahkan ke variabel token
+                sementara = "" #variabel sementara dikosongkan untuk menampung kata berikutnya
                 
     return token
