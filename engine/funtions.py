@@ -28,10 +28,10 @@ def length(x):
 def preprocessing(query):
     huruf_kecil = case_folding(query)
     karakter_terlarang = terlarang(huruf_kecil)
-    kata_stopword = stopwords(karakter_terlarang)
-    token = tokenisasi(kata_stopword)
+    token = tokenisasi(karakter_terlarang)
+    kata_stopword = stopwords(token)
 
-    return token
+    return kata_stopword
 
 # header program utama
 def header():

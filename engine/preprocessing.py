@@ -1,3 +1,5 @@
+from database.stopwords import stopword as lst_kata_stopword
+
 # Fungsi konversi menjadi huruf kecil
 def case_folding(query): 
     ALPHABET  = ('A','B','C','D','E','F','G', 'H', 'I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z')
@@ -55,35 +57,20 @@ def stopwords(kalimat):
     "sejumlah", "sekitar", "termasuk", "resmi", "guna",
     "mencatat", "menyebutkan", "melaporkan"]
 
-    kata_list = []
-    tampung = ""
-    
-    for huruf in kalimat:
-        if huruf == " ":
-            if tampung != "":
-                kata_list = kata_list + [tampung]
-                tampung = ""
-        else:
-            tampung = tampung + huruf
-            
-    if tampung != "":
-        kata_list = kata_list + [tampung]
-        
     hasil_kata = []
-    for kata in kata_list:
+
+    for token in kalimat:
         stopword_ditemukan = False
-        for stopwords in data:
-            if kata == stopwords:
+
+        for kata in lst_kata_stopword:
+            if token == kata:
                 stopword_ditemukan = True
                 break
+
         if stopword_ditemukan == False:
-            hasil_kata = hasil_kata + [kata]
-            
-    gabung = ""
-    for kata in hasil_kata:
-            gabung = gabung + " " + kata
-            
-    return gabung
+            hasil_kata = hasil_kata + [token]
+
+    return hasil_kata
 
 def tokenisasi(kalimat):
     token = []
