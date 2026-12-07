@@ -6,14 +6,14 @@ def avgdl():
     result = []
     data = proses_data_berita() #semua berita yang sudah di tokenisasi
         
-    for l in range(length(data)): #hitung panjang dokumen dari setiap berita
-        result += [length(data[l]['token'])] #menambahkan antara panjang dokumen ke list result
+    for i in range(length(data)): #hitung panjang dokumen dari setiap berita
+        result += [length(data[i]['token'])] #menambahkan antara panjang dokumen ke list result
 
     jumlah = 0
     panjang = length(result) #banyak angka dalam list result
 
-    for i in result: #mengambil setiap angka dalam list result
-        jumlah += i #menambahkan angka ke variabel jumlah
+    for j in result: #mengambil setiap angka dalam list result
+        jumlah += j #menambahkan angka ke variabel jumlah
 
     return jumlah / panjang #menghitung rata-rata panjang dokumen
 

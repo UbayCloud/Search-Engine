@@ -42,21 +42,6 @@ def terlarang(kalimat):
 
 # Menghilangkan kata yang kurang membantu hasil pencarian
 def stopwords(kalimat):
-    data = [
-    "yang", "dan", "di", "ke", "dari", "ini", "itu",
-    "dengan", "untuk", "pada", "dalam", "oleh", "karena",
-    "sebagai", "adalah", "akan", "telah", "sudah", "belum",
-    "dapat", "bisa", "juga", "atau", "tetapi", "namun",
-    "agar", "hingga", "sampai", "serta", "antara",
-    "setelah", "sebelum", "ketika", "saat", "jika",
-    "maka", "bagi", "para", "lebih", "sangat", "hanya",
-    "masih", "lagi", "pun", "tidak", "bukan", "ada",
-    "jadi", "yakni", "yaitu", "tersebut", "setiap",
-    "beberapa", "semua", "seluruh", "suatu", "sebuah",
-    "menjadi", "terhadap", "melalui", "menurut", "sejak",
-    "sejumlah", "sekitar", "termasuk", "resmi", "guna",
-    "mencatat", "menyebutkan", "melaporkan"]
-
     hasil_kata = []
 
     for token in kalimat:

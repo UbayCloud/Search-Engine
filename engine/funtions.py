@@ -8,13 +8,13 @@ def ln(x):
     z = (x - 1) / (x + 1) #rumus ln(x) = 2 * (z + z^3/3 + z^5/5 + z^7/7 + ... 
     result = z
     
-    for i in range(3,153): 
+    for i in range(3,102): 
         if i % 2 == 1: #hanya menghitung suku ganjil
             result += (z**i) / i #menghitung suku ganjil
 
     result *= 2 #mengalikan hasil dengan 2
     return result
-
+ 
 # Menghitung panjang string atau panjang list
 def length(x): #banyaknya elemen dalam list
     result = 0
@@ -39,7 +39,7 @@ def header():
 
     lebar = 50
 
-    print("\033[96m")
+    print("\033[92m")
     print("╔" + "═" * (lebar - 2) + "╗")
     print("║" + "TheSee".center(lebar - 2) + "║")
     print("║" + "INDONESIAN DISASTER NEWS SEARCH".center(lebar - 2) + "║")
