@@ -408,7 +408,7 @@ berita = [
     {
         "id": 59,
         "judul": "Polri Tetapkan 245 Orang dan 20 Korporasi Tersangka Karhutla",
-        "isi": "Bareskrim Kepolisian Republik Indonesia kembali menegaskan komitmen penegakan hukum dengan mencatat penetapan status tersangka terhadap 245 orang perorangan dan 20 korporasi. Seluruhnya tersangkut dalam perkara hukum kebakaran hutan dan lahan hingga Oktober 2026.\n\nLangkah penegakan hukum tanpa kompromi ini dijalankan untuk memberikan efek jera terhadap pelaku perusakan lingkungan. Berkas perkara kasus-kasus tersebut terus diproses menuju persidangan.",
+        "isi": "Bareskrim Kepolisian Republik Indonesia kembali menegaskan komitmen penegakan hukum dengan mencatat penetapan status tersangka terhadap 245 orang perorangan dan 20 korporasi. Seluruhnya tersangkut dalam perkara hukum kebakaran hutan dan lahan hingga Oktober 2026.\n\nLangkah penegakan hukum tanpa kompromi ini dijalankan untuk memberikan efek jera terhadap pelaku perusakan lingkungan. Berkas perkara kasus `kasus tersebut terus diproses menuju persidangan.",
         "tanggal": "2026-11-04",
         "url": "https://sumbar.antaranews.com/berita/786263/polri-tetapkan-245-orang-dan-20-korporasi-tersangka-kasus-karhutla"
     },

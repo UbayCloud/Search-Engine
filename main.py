@@ -1,7 +1,7 @@
 from engine.cosine import df_cosine, idf_cosine, score_cosine
 from engine.funtions import  bubble_sort, header, length, proses_input_user, proses_data_berita, display_result
 from engine.bm25 import df_bm25, scoreBM25
-from database.berita import berita
+from engine.InvertedIndex import get_candidate_documents, get_candidates, invertedIndex
 from engine.preprocessing import case_folding
 
 
@@ -17,6 +17,12 @@ while True:
     # proses data berita
     data = proses_data_berita()
 
+    index = invertedIndex(data)
+
+    kandidat = get_candidates(query, index)
+
+    dokumen_kandidat = get_candidate_documents(kandidat, data)
+
 # =================================================================================
 
     # cosine similarity
@@ -30,14 +36,15 @@ while True:
     idf = idf_cosine(df)
 
     cosine = []
-    for i in range(length(berita)):
-        cosine += [score_cosine(query, data[i], idf)]
+
+    for i in range(length(dokumen_kandidat)):
+        cosine += [score_cosine(query, dokumen_kandidat[i], idf)]
 
     # mengurutkan hasil
     rangking = bubble_sort(cosine)
     
     # menampilkan hasil
-    display_result(rangking)
+    # display_result(rangking)
 
 # =================================================================================
 
@@ -50,8 +57,9 @@ while True:
     df = df_bm25(query, data)
 
     bm25 = []
-    for i in range(length(berita)):
-        bm25 += [scoreBM25(query, data[i], df)]
+
+    for i in range(length(dokumen_kandidat)):
+        bm25 += [scoreBM25(query, dokumen_kandidat[i], df)]
     
     # mengurutkan hasil
     rangking = bubble_sort(bm25)

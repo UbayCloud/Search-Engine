@@ -1,17 +1,21 @@
 # TheSee — Search Engine
 
-**TheSee** merupakan program Mini Search Engine berbasis Command Line Interface (CLI) yang dikembangkan menggunakan Python. Program ini dirancang untuk mencari berita bertema Indonesian disaster new berdasarkan relevansi kata kunci yang dimasukkan pengguna.
+**TheSee** Merupakan program Mini Search Engine berbasis Command Line Interface (CLI) yang dikembangkan menggunakan Python. Program ini dirancang untuk mencari berita bertema bencana alam di Indonesia berdasarkan relevansi kata kunci yang dimasukkan pengguna.
 
-TheSee menerapkan pengolahan teks dan perhitungan matematis secara manual sebagai bagian dari implementasi algoritma pencarian informasi.
+TheSee menerapkan Text Preprocessing, Inverted Index, Cosine Similarity, dan BM25 untuk melakukan pencarian serta pemeringkatan dokumen berdasarkan relevansi.
+
+Perhitungan matematis dan algoritma pengolahan teks diimplementasikan secara manual sebagai bagian dari pembelajaran Information Retrieval.
 
 ## Fitur
 
 - **Text Preprocessing** — Mengolah teks berita dan query pengguna agar dapat digunakan dalam proses pencarian.
+- **Inverted Index** — Membuat pemetaan antara kata dan daftar ID dokumen yang mengandung kata tersebut.
 - **Term Frequency (TF)** — Menghitung frekuensi kemunculan kata dalam teks.
 - **Document Frequency (DF)** — Menghitung jumlah dokumen yang mengandung suatu kata.
 - **Inverse Document Frequency (IDF)** — Menghitung tingkat kepentingan kata dalam keseluruhan koleksi dokumen.
 - **TF-IDF** — Memberikan bobot pada kata berdasarkan frekuensi dan tingkat kepentingannya.
-- **Cosine Similarity dan BM25** — Mengukur tingkat kemiripan antara query pengguna dan dokumen.
+- **Cosine Similarity** — Mengukur kemiripan antara vektor query dan dokumen.
+- **BM25** — Menghitung relevansi dokumen berdasarkan frekuensi kata dan panjang dokumen.
 - **Search Result Ranking** — Mengurutkan hasil pencarian berdasarkan skor relevansi.
 
 ## Teknologi yang Digunakan
@@ -36,7 +40,7 @@ Sebelum menjalankan TheSee, pastikan perangkat telah memenuhi persyaratan beriku
 ### 1. Clone repository
 
 ```bash
-git clone https://github.com/azryaa-04/Search-Engine.git
+git clone https://github.com/UbayCloud/Search-Engine.git
 ```
 
 ### 2. Masuk ke direktori proyek
@@ -86,7 +90,8 @@ TugasAkhirAlpro/
 │   ├── preprocessing.py
 │   ├── cosine.py
 │   ├── bm25.py
-│
+│   └── invertedIndex.py
+|
 ├── main.py
 └── README.md
 ```
@@ -95,12 +100,17 @@ TugasAkhirAlpro/
 
 ## Alur Pencarian
 
+## Alur Pencarian
+
 1. Pengguna memasukkan kata kunci pencarian.
-2. Query pengguna diproses melalui tahap text preprocessing.
-3. Program menghitung bobot kata menggunakan TF dan IDF.
-4. Cosine Similarity dan BM25 Mengukur tingkat kemiripan antara query pengguna dan dokumen.
-5. Program menghitung tingkat kemiripan query terhadap dokumen.
-6. Hasil pencarian disajikan berdasarkan skor relevansi.
+2. Query pengguna melalui tahap Text Preprocessing.
+3. Seluruh dokumen berita melalui tahap Text Preprocessing.
+4. Program membangun Inverted Index berdasarkan token setiap dokumen.
+5. Program mengambil kandidat dokumen berdasarkan kata-kata dalam query menggunakan Inverted Index.
+6. ID kandidat dicocokkan dengan dokumen asli untuk mendapatkan data dokumen yang akan diproses.
+7. Cosine Similarity dan BM25 menghitung skor relevansi terhadap dokumen kandidat.
+8. Program mengurutkan dokumen berdasarkan skor relevansi.
+9. Hasil pencarian ditampilkan berdasarkan peringkat tertinggi.
 
 ## Tujuan Proyek
 

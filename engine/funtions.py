@@ -39,7 +39,7 @@ def header():
 
     lebar = 50
 
-    print("\033[92m")
+    # print("\033[92m")
     print("╔" + "═" * (lebar - 2) + "╗")
     print("║" + "TheSee".center(lebar - 2) + "║")
     print("║" + "INDONESIAN DISASTER NEWS SEARCH".center(lebar - 2) + "║")
@@ -85,23 +85,27 @@ def bubble_sort(lst):
 
 # menampilkan hasil ke layar
 def display_result(lst):
-    no_hasil = 0
-    
-    for i in range(3): #menampilkan 3 hasil teratas
-        id = lst[i]['id'] 
-        if lst[i]['score'] > 0: #jika score lebih besar dari 0 maka tampilkan hasil
-            print(f"id: {berita[id - 1]['id']}") # Menampilkan ID berita
-            print(f"Judul: {berita[id - 1]['judul']}") # Menampilkan Judul berita
-            print(f"isi: {berita[id - 1]['isi']}") # Menampilkan isi berita
-            print(f"Tanggal: {berita[id - 1]['tanggal']}") # Menampilkan tanggal berita
-            print(f"Link: {berita[id - 1]['url']}") # Menampilkan link berita
-            print(f"Score: {lst[i]['score']}") # Menampilkan score berita
-            print()
-            print()
-        else:
-            no_hasil += 1 #jika score lebih kecil dari 0 maka tidak ada hasil
+    tampil = 0
 
-    if no_hasil == 3: #jika tidak ada hasil maka tampilkan pesan print
+    for i in range(length(lst)):
+        if tampil < 3:
+            id = lst[i]['id']
+
+            if lst[i]['score'] > 0:
+                for data in berita:
+                    if data['id'] == id:
+                        print(f"id: {data['id']}")
+                        print(f"Judul: {data['judul']}")
+                        print(f"isi: {data['isi']}")
+                        print(f"Tanggal: {data['tanggal']}")
+                        print(f"Link: {data['url']}")
+                        print(f"Score: {lst[i]['score']}")
+                        print()
+                        print()
+
+                tampil += 1
+
+    if tampil == 0:
         print(f"{'Tidak Ada Hasil':^40}")
         print()
         print()
